@@ -1,0 +1,85 @@
+from pathlib import Path
+
+events = [
+("0101","🎆 Tết Dương lịch"),
+("0109","🎓 Ngày Học sinh - Sinh viên Việt Nam"),
+("0203","🇻🇳 Ngày thành lập Đảng Cộng sản Việt Nam"),
+("0214","❤️ Valentine Đỏ (Ngày Lễ Tình nhân)"),
+("0227","⚕️ Ngày Thầy thuốc Việt Nam"),
+("0308","🌹 Ngày Quốc tế Phụ nữ"),
+("0314","🤍 Valentine Trắng (White Day)"),
+("0320","😊 Ngày Quốc tế Hạnh phúc"),
+("0326","🚩 Ngày thành lập Đoàn TNCS Hồ Chí Minh"),
+("0421","📚 Ngày Sách và Văn hóa đọc Việt Nam"),
+("0422","🌎 Ngày Trái Đất"),
+("0430","🇻🇳 Ngày Giải phóng miền Nam, thống nhất đất nước"),
+("0501","👷 Ngày Quốc tế Lao động"),
+("0507","⭐ Kỷ niệm Chiến thắng Điện Biên Phủ"),
+("0515","🧒 Ngày thành lập Đội Thiếu niên Tiền phong Hồ Chí Minh"),
+("0519","🌺 Ngày sinh Chủ tịch Hồ Chí Minh"),
+("0601","👧 Ngày Quốc tế Thiếu nhi"),
+("0605","🌱 Ngày Môi trường Thế giới"),
+("0621","📰 Ngày Báo chí Cách mạng Việt Nam"),
+("0628","👨‍👩‍👧‍👦 Ngày Gia đình Việt Nam"),
+("0727","🕯️ Ngày Thương binh - Liệt sĩ"),
+("0819","🎉 Kỷ niệm Cách mạng Tháng Tám thành công"),
+("0902","🇻🇳 Quốc khánh Việt Nam"),
+("1010","🏛️ Ngày Giải phóng Thủ đô"),
+("1013","💼 Ngày Doanh nhân Việt Nam"),
+("1020","🌷 Ngày Phụ nữ Việt Nam"),
+("1031","🎃 Halloween"),
+("1111","🖤 Ngày Độc thân (Singles' Day)"),
+("1118","🤝 Ngày hội Đại đoàn kết toàn dân tộc"),
+("1119","👨 Ngày Quốc tế Nam giới"),
+("1120","🍎 Ngày Nhà giáo Việt Nam"),
+("1222","🪖 Ngày thành lập Quân đội Nhân dân Việt Nam"),
+("1224","🎄 Đêm Giáng Sinh"),
+("1225","🎄 Lễ Giáng Sinh"),
+]
+
+lunar_cultural = [
+("0201","🧧 Tết Nguyên Đán (tham khảo - âm lịch)"),
+("0215","🏮 Tết Nguyên Tiêu / Rằm tháng Giêng (tham khảo - âm lịch)"),
+("0303","🍡 Tết Hàn Thực (tham khảo - âm lịch)"),
+("0310","👑 Giỗ Tổ Hùng Vương (tham khảo - âm lịch)"),
+("0505","🍉 Tết Đoan Ngọ (tham khảo - âm lịch)"),
+("0707","💕 Lễ Thất Tịch (tham khảo - âm lịch)"),
+("0715","🌕 Rằm tháng Bảy (tham khảo - âm lịch)"),
+("0715","🙏 Lễ Vu Lan (tham khảo - âm lịch)"),
+("0715","👻 Lễ Xá tội vong nhân / Lễ cô hồn (tham khảo - âm lịch)"),
+("0815","🥮 Tết Trung Thu (tham khảo - âm lịch)"),
+("1223","🔥 Tết Ông Công Ông Táo (tham khảo - âm lịch)"),
+("0420","🥚 Lễ Phục Sinh (tham khảo - thay đổi theo năm)"),
+]
+
+festivals = [
+("0205","🎉 Lễ hội Chùa Hương"),
+("0208","🎶 Hội Lim"),
+("0210","⛰️ Lễ hội Yên Tử"),
+("0301","🌸 Lễ hội Hoa Ban"),
+("0410","🏛️ Lễ hội Đền Hùng"),
+("0506","⚔️ Lễ hội Gióng"),
+("0701","🌊 Lễ hội Cầu Ngư"),
+("1001","🏺 Lễ hội Katê"),
+("1101","🚣 Lễ hội Đua Ghe Ngo"),
+]
+
+ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OpenAI//Vietnam Full Calendar//EN","CALSCALE:GREGORIAN"]
+
+uid = 1
+for md, title in events + lunar_cultural + festivals:
+    ics.extend([
+        "BEGIN:VEVENT",
+        f"UID:{uid}@vnfullcalendar",
+        f"DTSTART;VALUE=DATE:2027{md}",
+        "RRULE:FREQ=YEARLY",
+        f"SUMMARY:{title}",
+        "END:VEVENT"
+    ])
+    uid += 1
+
+ics.append("END:VCALENDAR")
+
+path = "/mnt/data/Vietnam_Full_Calendar.ics"
+Path(path).write_text("\n".join(ics), encoding="utf-8")
+print(path)
